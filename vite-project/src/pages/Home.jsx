@@ -140,7 +140,7 @@ function Home() {
 
               <div className="hero-actions">
                 <Button href="#experience"><EyeOutlined />View My Experience</Button>
-                <Button href={resumeDownloadLink} variant="secondary" target="_blank" rel="noreferrer"><DownloadOutlined />Download Resume</Button>
+                <Button href={resumeDownloadLink} variant="secondary" rel="noreferrer"><DownloadOutlined />Download Resume</Button>
               </div>
 
               <SocialLinks links={socialLinks} />
@@ -331,7 +331,7 @@ function Home() {
 
           <div className="resume-actions">
             <Button href={resumeLink} target="_blank" rel="noreferrer"><EyeOutlined />View Resume</Button>
-            <Button href={resumeDownloadLink} variant="secondary" target="_blank" rel="noreferrer"><DownloadOutlined />Download Resume</Button>
+            <Button href={resumeDownloadLink} variant="secondary" rel="noreferrer"><DownloadOutlined />Download Resume</Button>
           </div>
         </section>
 
