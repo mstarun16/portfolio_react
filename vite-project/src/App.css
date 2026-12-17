@@ -6,9 +6,9 @@
   --surface-background: #eef6ff;
   min-height: 100vh;
   background:
-    radial-gradient(circle at 12% 18%, rgba(133, 222, 255, 0.922), transparent 32%),
-    radial-gradient(circle at 88% 42%, rgba(132, 226, 255, 0.46), transparent 34%),
-    linear-gradient(135deg, #a2d1f1a0 0%, #afd2f6cc 48%, #f9fbfe 100%);
+    radial-gradient(circle at 12% 18%, rgba(186, 229, 247, 0.35), transparent 32%),
+    radial-gradient(circle at 88% 42%, rgba(169, 229, 247, 0.27), transparent 34%),
+    linear-gradient(135deg, #b1dbf8a0 0%, #abcae9cc 48%, #f9fbfe 100%);
   color: #172422;
   overflow: visible;
   padding-top: 82px;
