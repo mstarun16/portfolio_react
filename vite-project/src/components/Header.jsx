@@ -8,7 +8,9 @@ function Header() {
 
   return (
     <header className="topbar">
-      <a className="brand" href="#home" aria-label={`${personal.name} home`}>{personal.name}</a>
+      <h1 className="brand">
+        <a href="#home" aria-label={`${personal.name} home`}>{personal.name}</a>
+      </h1>
       <button
         className="menu-toggle"
         type="button"
