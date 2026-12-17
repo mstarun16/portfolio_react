@@ -1,0 +1,159 @@
+{
+  "personal": {
+    "name": "M S Tarun",
+    "title": "Frontend Developer | Manual Tester | Automation Tester",
+    "email": "mstarun16@gmail.com",
+    "phone": "+91 7760516867",
+    "phoneHref": "tel:+917760516867",
+    "availability": "Available for opportunities"
+  },
+  "navigation": [
+    { "label": "Home", "href": "#home" },
+    { "label": "About", "href": "#about" },
+    { "label": "Experience", "href": "#experience" },
+    { "label": "Projects", "href": "#projects" },
+    { "label": "Skills", "href": "#skills" },
+    { "label": "Resume", "href": "#resume" },
+    { "label": "Contact", "href": "#contact" }
+  ],
+  "hero": {
+    "headline": "Building Digital Experiences. Ensuring Quality. Automating Possibilities.",
+    "introduction": "Frontend developer and quality engineering professional with experience in frontend development, manual testing, and automation testing. I turn ideas into polished experiences and help teams deliver dependable products.",
+    "company": "IBM"
+  },
+  "about": {
+    "paragraphs": [
+      "I'm M S Tarun, a technology enthusiast currently working at IBM, with experience in Frontend Development, Manual Testing, and Automation Testing.",
+      "I enjoy building responsive and user-friendly web applications, testing application functionality, identifying defects, and developing automation scripts to improve software quality.",
+      "My technical interests include React.js, JavaScript, Python, SQL, Playwright, and AI-powered development tools.",
+      "I continuously focus on learning new technologies, improving my technical skills, and delivering reliable digital solutions."
+    ],
+    "highlights": [
+      { "type": "frontend", "title": "Frontend Development", "description": "Building responsive, accessible, and user-friendly web experiences." },
+      { "type": "testing", "title": "Manual & Automation Testing", "description": "Identifying defects and creating reliable test automation for software quality." },
+      { "type": "ai", "title": "AI-Powered Development", "description": "Using intelligent tools and modern workflows to build smarter solutions." }
+    ]
+  },
+  "socialLinks": [
+    { "name": "LinkedIn", "href": "https://www.linkedin.com/in/m-s-tarun-3497b7324" },
+    { "name": "GitHub", "href": "https://github.com/mstarun16" },
+    { "name": "WhatsApp", "href": "https://wa.me/917760516867" },
+    { "name": "Instagram", "href": "https://www.instagram.com/m_s_tarun.16" }
+  ],
+  "resume": {
+    "viewLink": "https://drive.google.com/file/d/17nFKrwTQUF4XN5la3KZmRP2fYprya5cB/view?usp=drivesdk",
+    "downloadLink": "https://drive.google.com/uc?export=download&id=17nFKrwTQUF4XN5la3KZmRP2fYprya5cB"
+  },
+  "experiences": [
+    {
+      "id": "adopt",
+      "role": "Application Testing",
+      "company": "IBM India (Client)",
+      "date": "September 2026 – Present",
+      "current": true,
+      "project": "ADOPT – AT&T",
+      "responsibilities": [
+        "Analysed application requirements and functional workflows to understand business scenarios and identify test conditions for web application testing.",
+        "Performed manual testing to validate application functionality, identify defects, and ensure the application meets business and technical requirements.",
+        "Identified, documented, and reported defects with detailed steps to reproduce, expected results, and actual results.",
+        "Conducted defect retesting and regression testing to verify bug fixes and ensure existing application functionalities were not impacted.",
+        "Developed and maintained Playwright automation scripts using JavaScript/TypeScript to automate repetitive test scenarios and improve test coverage.",
+        "Collaborated with developers, QA team members, and business stakeholders to investigate issues, reproduce defects, verify fixes, and support application quality.",
+        "Participated in testing activities, defect discussions, and validation processes to support smooth application releases."
+      ],
+      "technologies": ["Manual Testing", "Playwright", "JavaScript", "TypeScript", "iTrack", "Jira"]
+    },
+    {
+      "id": "mbiz",
+      "role": "Frontend Developer",
+      "company": "IBM India (Client)",
+      "date": "October 2025 – September 2026",
+      "current": false,
+      "project": "MBIZ – AT&T",
+      "responsibilities": [
+        "Developed and maintained responsive web applications using React.js, TypeScript, HTML, and CSS.",
+        "Built reusable components and contributed to application performance improvements.",
+        "Participated in debugging, issue analysis, code reviews, and validation of application changes.",
+        "Worked closely with team members to deliver features aligned with client and business requirements.",
+        "Participated in the Software Development Life Cycle (SDLC), from requirement analysis through deployment and maintenance.",
+        "Worked in a Scrum environment through planning, daily stand-ups, and team meetings."
+      ],
+      "technologies": ["React.js", "TypeScript", "JavaScript", "HTML", "CSS", "Git"]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Internet Banking System",
+      "description": "A web-based Internet Banking System developed to provide essential online banking functionalities, allowing users to manage banking activities through a user-friendly interface.",
+      "technologies": ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
+      "thumbnail": "banking",
+      "repository": null
+    },
+    {
+      "title": "Expense Management System",
+      "description": "A web-based expense management application designed to help users track income, monitor expenses, manage transactions, and maintain their budgets.",
+      "technologies": ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
+      "thumbnail": "expense",
+      "repository": null
+    }
+  ],
+  "skillCategories": [
+    {
+      "title": "Frontend Development",
+      "accent": "blue",
+      "skills": [
+        { "name": "HTML", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
+        { "name": "CSS", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
+        { "name": "JavaScript", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
+        { "name": "React.js", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" }
+      ]
+    },
+    {
+      "title": "Backend & Database",
+      "accent": "green",
+      "skills": [
+        { "name": "Python", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
+        { "name": "SQL", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azuresqldatabase/azuresqldatabase-original.svg" },
+        { "name": "PostgreSQL", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" },
+        { "name": "REST API", "icon": "https://cdn.simpleicons.org/swagger/85EA2D" }
+      ]
+    },
+    {
+      "title": "MS Office Tools",
+      "accent": "orange",
+      "skills": [
+        { "name": "Microsoft Excel", "icon": "https://img.icons8.com/color/96/microsoft-excel-2019--v1.png" },
+        { "name": "Microsoft Word", "icon": "https://img.icons8.com/color/96/ms-word.png" },
+        { "name": "Microsoft PowerPoint", "icon": "https://img.icons8.com/color/96/microsoft-powerpoint-2019--v1.png" }
+      ]
+    },
+    {
+      "title": "Developer Tools",
+      "accent": "purple",
+      "skills": [
+        { "name": "Visual Studio Code", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" },
+        { "name": "Jupyter Lab", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg" },
+        { "name": "Android Studio", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/androidstudio/androidstudio-original.svg" }
+      ]
+    },
+    {
+      "title": "Testing Tools",
+      "accent": "cyan",
+      "skills": [
+        { "name": "Playwright", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/playwright/playwright-original.svg" },
+        { "name": "iTrack", "icon": "https://cdn.simpleicons.org/checkmarx/54B848" },
+        { "name": "Jira", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original.svg" }
+      ]
+    },
+    {
+      "title": "AI & Generative AI Tools",
+      "accent": "pink",
+      "skills": [
+        { "name": "GitHub Copilot", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" },
+        { "name": "Claude AI", "icon": "https://cdn.simpleicons.org/claude/D97757" },
+        { "name": "ChatGPT", "icon": "https://img.icons8.com/color/96/chatgpt.png" },
+        { "name": "Google Gemini", "icon": "https://cdn.simpleicons.org/googlegemini/8E75B2" }
+      ]
+    }
+  ]
+}

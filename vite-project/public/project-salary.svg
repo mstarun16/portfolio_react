@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#092e3f"/>
+      <stop offset="1" stop-color="#153f59"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <rect x="52" y="42" width="856" height="516" rx="24" fill="#f8fbfc"/>
+  <rect x="52" y="42" width="856" height="74" rx="24" fill="#fff"/>
+  <rect x="52" y="92" width="856" height="24" fill="#fff"/>
+  <circle cx="88" cy="79" r="14" fill="#20b6a5"/>
+  <rect x="114" y="67" width="170" height="18" rx="9" fill="#173747"/>
+  <rect x="84" y="140" width="244" height="378" rx="18" fill="#12384d"/>
+  <text x="112" y="178" fill="#b9d9df" font-family="Arial" font-size="16">Salary prediction</text>
+  <rect x="112" y="208" width="188" height="42" rx="10" fill="#205267"/>
+  <rect x="112" y="268" width="188" height="42" rx="10" fill="#205267"/>
+  <rect x="112" y="328" width="188" height="42" rx="10" fill="#205267"/>
+  <rect x="112" y="388" width="188" height="42" rx="10" fill="#20b6a5"/>
+  <text x="354" y="176" fill="#173747" font-family="Arial" font-weight="bold" font-size="22">Predicted salary</text>
+  <rect x="354" y="198" width="500" height="112" rx="18" fill="#def5f1"/>
+  <text x="382" y="244" fill="#52717c" font-family="Arial" font-size="17">Estimated annual compensation</text>
+  <text x="382" y="290" fill="#173747" font-family="Arial" font-weight="bold" font-size="38">₹ 12.8 LPA</text>
+  <rect x="354" y="334" width="500" height="184" rx="18" fill="#fff" stroke="#dce6e8"/>
+  <text x="380" y="370" fill="#173747" font-family="Arial" font-weight="bold" font-size="18">Experience impact</text>
+  <polyline points="382,478 438,449 494,460 550,410 606,421 662,378 718,390 826,342" fill="none" stroke="#20b6a5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#20b6a5">
+    <circle cx="382" cy="478" r="7"/><circle cx="438" cy="449" r="7"/><circle cx="494" cy="460" r="7"/><circle cx="550" cy="410" r="7"/><circle cx="606" cy="421" r="7"/><circle cx="662" cy="378" r="7"/><circle cx="718" cy="390" r="7"/><circle cx="826" cy="342" r="7"/>
+  </g>
+</svg>

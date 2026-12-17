@@ -1,0 +1,368 @@
+import { useState } from 'react'
+import Header from '../components/Header'
+import Footer from '../components/Footer'
+import SectionHeading from '../components/SectionHeading'
+import Button from '../components/Button'
+import SocialLinks from '../components/SocialLinks'
+import SkillCategoryCard from '../components/SkillCategoryCard'
+import ProjectCard from '../components/ProjectCard'
+import portfolioData from '../data/portfolioData.json'
+
+const {
+  personal,
+  hero,
+  about,
+  socialLinks,
+  resume,
+  experiences,
+  projects,
+  skillCategories,
+} = portfolioData
+
+const resumeLink = resume.viewLink
+const resumeDownloadLink = resume.downloadLink
+
+function HighlightIcon({ type }) {
+  if (type === 'frontend') {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16" />
+      </svg>
+    )
+  }
+
+  if (type === 'testing') {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 3h6M10 3v5l-5 8.5A3.5 3.5 0 0 0 8 22h8a3.5 3.5 0 0 0 3-5.5L14 8V3M7 16h10M9.5 12.5h5" />
+      </svg>
+    )
+  }
+
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5L12 2ZM19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8L19 14ZM5 13l.8 2.2L8 16l-2.2.8L5 19l-.8-2.2L2 16l2.2-.8L5 13Z" />
+    </svg>
+  )
+}
+
+function ProjectThumbnail({ type }) {
+  if (type === 'expense') {
+    return (
+      <svg className="project-thumbnail-svg" viewBox="0 0 960 600" role="img" aria-label="Expense management dashboard preview">
+        <rect width="960" height="600" fill="#1a1640" />
+        <rect x="52" y="42" width="856" height="516" rx="24" fill="#fbfbff" />
+        <rect x="52" y="42" width="856" height="74" rx="24" fill="#fff" />
+        <circle cx="88" cy="79" r="14" fill="#7357d9" />
+        <rect x="114" y="67" width="150" height="18" rx="9" fill="#25213f" />
+        <rect x="84" y="140" width="792" height="104" rx="18" fill="#7559d9" />
+        <text x="112" y="177" fill="#ddd8ff" fontFamily="Arial" fontSize="18">Available budget</text>
+        <text x="112" y="218" fill="#fff" fontFamily="Arial" fontWeight="bold" fontSize="38">68,240</text>
+        <rect x="84" y="268" width="508" height="250" rx="18" fill="#fff" stroke="#ebeaf3" />
+        <rect x="116" y="430" width="38" height="68" rx="8" fill="#ded8f6" />
+        <rect x="174" y="393" width="38" height="105" rx="8" fill="#b8aae9" />
+        <rect x="232" y="412" width="38" height="86" rx="8" fill="#8d79df" />
+        <rect x="290" y="363" width="38" height="135" rx="8" fill="#7559d9" />
+        <rect x="348" y="386" width="38" height="112" rx="8" fill="#a18be6" />
+        <rect x="406" y="350" width="38" height="148" rx="8" fill="#6044c5" />
+        <rect x="616" y="268" width="260" height="250" rx="18" fill="#fff" stroke="#ebeaf3" />
+        <circle cx="746" cy="402" r="66" fill="none" stroke="#eceaf5" strokeWidth="22" />
+        <path d="M746 336a66 66 0 0 1 56 100" fill="none" stroke="#7559d9" strokeWidth="22" strokeLinecap="round" />
+      </svg>
+    )
+  }
+
+  return (
+    <svg className="project-thumbnail-svg" viewBox="0 0 960 600" role="img" aria-label="Internet banking dashboard preview">
+      <rect width="960" height="600" fill="#09182f" />
+      <rect x="52" y="42" width="856" height="516" rx="24" fill="#f7f9fc" />
+      <rect x="52" y="42" width="856" height="72" rx="24" fill="#fff" />
+      <circle cx="88" cy="78" r="13" fill="#1d63e9" />
+      <rect x="112" y="67" width="122" height="16" rx="8" fill="#17253d" />
+      <rect x="84" y="138" width="190" height="390" rx="14" fill="#11284a" />
+      <rect x="110" y="170" width="138" height="12" rx="6" fill="#78a7ff" />
+      <rect x="302" y="138" width="574" height="390" rx="14" fill="#fff" />
+      <rect x="330" y="198" width="235" height="112" rx="16" fill="#1d63e9" />
+      <text x="354" y="232" fill="#fff" fontFamily="Arial" fontSize="18">Total balance</text>
+      <text x="354" y="278" fill="#fff" fontFamily="Arial" fontWeight="bold" fontSize="38">2,48,560</text>
+      <rect x="584" y="198" width="264" height="112" rx="16" fill="#edf3ff" />
+      <rect x="330" y="334" width="518" height="54" rx="12" fill="#eef2f8" />
+      <rect x="330" y="406" width="518" height="54" rx="12" fill="#eef2f8" />
+      <circle cx="365" cy="361" r="18" fill="#78d0b1" />
+      <circle cx="365" cy="433" r="18" fill="#f2b84b" />
+    </svg>
+  )
+}
+
+function Home() {
+  const [openExperience, setOpenExperience] = useState('adopt')
+  const [selectedProject, setSelectedProject] = useState(null)
+  const updateGlow = (event) => {
+    const bounds = event.currentTarget.getBoundingClientRect()
+    event.currentTarget.style.setProperty('--glow-x', `${event.clientX - bounds.left}px`)
+    event.currentTarget.style.setProperty('--glow-y', `${event.clientY - bounds.top}px`)
+  }
+
+  const handleContactSubmit = (event) => {
+    event.preventDefault()
+    const formData = new FormData(event.currentTarget)
+    const name = formData.get('name')
+    const email = formData.get('email')
+    const subject = formData.get('subject')
+    const message = formData.get('message')
+    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`
+    window.location.href = `mailto:${personal.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  }
+
+  return (
+    <div className="portfolio">
+      <Header />
+
+      <main>
+        <section className="hero" id="home" onMouseMove={updateGlow}>
+          <div className="hero-grid">
+            <div className="hero-copy">
+              <p className="availability"><span /> Available for opportunities</p>
+              <h1>Hi, I'm <strong>{personal.name}</strong></h1>
+              <p className="hero-headline">{hero.headline}</p>
+              <p className="intro">{hero.introduction}</p>
+
+              <div className="company">
+                <span>Currently at</span>
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg"
+                  alt="IBM"
+                />
+              </div>
+
+              <div className="hero-actions">
+                <Button href="#experience">View My Experience</Button>
+                <Button href={resumeDownloadLink} variant="secondary" target="_blank" rel="noreferrer">Download Resume</Button>
+              </div>
+
+              <SocialLinks links={socialLinks} />
+            </div>
+          </div>
+        </section>
+
+        <section className="experience" id="experience">
+          <div className="experience-heading">
+            <p className="eyebrow">Professional experience</p>
+            <h2>My career journey</h2>
+            <p>Building digital experiences and ensuring software quality across client engagements.</p>
+          </div>
+
+          <div className="timeline">
+            {experiences.map((experience, index) => {
+              const isOpen = openExperience === experience.id
+              return (
+                <article className={`timeline-entry ${isOpen ? 'open' : ''}`} key={experience.id}>
+                  <div className="timeline-marker">
+                    <span>{String(index + 1).padStart(2, '0')}</span>
+                  </div>
+                  <div className="experience-card">
+                    <div className="experience-card-top">
+                      <div className="experience-logo">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM" />
+                      </div>
+                      <div className="experience-title">
+                        <p className="experience-date">{experience.date}</p>
+                        <h3>{experience.role}</h3>
+                        <p>{experience.company}</p>
+                      </div>
+                      {experience.current && <span className="current-pill">Current</span>}
+                    </div>
+
+                    <div className="project-info">
+                      <span>Project</span>
+                      <strong>{experience.project}</strong>
+                    </div>
+
+                    <button
+                      className="responsibility-toggle"
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={`${experience.id}-responsibilities`}
+                      onClick={() => setOpenExperience(isOpen ? '' : experience.id)}
+                    >
+                      <span>{isOpen ? 'Hide responsibilities' : 'View responsibilities'}</span>
+                      <b aria-hidden="true">{isOpen ? '−' : '+'}</b>
+                    </button>
+
+                    <div
+                      className="responsibilities"
+                      id={`${experience.id}-responsibilities`}
+                      hidden={!isOpen}
+                    >
+                      <ul>
+                        {experience.responsibilities.map((responsibility) => (
+                          <li key={responsibility}>{responsibility}</li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="technology-list" aria-label="Technologies">
+                      {experience.technologies.map((technology) => (
+                        <span key={technology}>{technology}</span>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
+        </section>
+
+        <section className="work" id="projects">
+          <SectionHeading eyebrow="Featured portfolio" title="Mini Projects" />
+          <div className="project-grid">
+            {projects.map((project) => (
+              <ProjectCard
+                key={project.title}
+                project={project}
+                thumbnail={<ProjectThumbnail type={project.thumbnail} />}
+                onView={setSelectedProject}
+              />
+            ))}
+          </div>
+        </section>
+
+        {selectedProject && (
+          <div className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" onClick={() => setSelectedProject(null)}>
+            <div className="project-modal-content" onClick={(event) => event.stopPropagation()}>
+              <button className="project-modal-close" type="button" aria-label="Close project details" onClick={() => setSelectedProject(null)}>×</button>
+              <ProjectThumbnail type={selectedProject.thumbnail} />
+              <div>
+                <p className="eyebrow">Project overview</p>
+                <h2 id="project-modal-title">{selectedProject.title}</h2>
+                <p>{selectedProject.description}</p>
+                <div className="project-technologies">
+                  {selectedProject.technologies.map((technology) => <span key={technology}>{technology}</span>)}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        <section className="about" id="about">
+          <div className="about-heading">
+            <p className="eyebrow">About me</p>
+            <h2>Technology enthusiast & quality-driven builder.</h2>
+          </div>
+          <div className="about-copy">
+            {about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
+
+          <div className="highlight-grid">
+            {about.highlights.map((highlight) => (
+              <article className="highlight-card" key={highlight.title}>
+                <div className="highlight-icon"><HighlightIcon type={highlight.type} /></div>
+                <h3>{highlight.title}</h3>
+                <p>{highlight.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="technical-skills" id="skills">
+          <div className="skills-heading">
+            <p className="eyebrow">Technical expertise</p>
+            <h2>Skills Dashboard</h2>
+            <p>A focused toolkit across development, quality engineering, developer productivity, and AI-assisted work.</p>
+          </div>
+
+          <div className="skill-category-grid">
+            {skillCategories.map((category) => (
+              <SkillCategoryCard category={category} key={category.title} />
+            ))}
+          </div>
+        </section>
+
+        <section className="resume" id="resume">
+          <div className="resume-heading">
+            <p className="eyebrow">Resume</p>
+            <h2>My Professional Resume</h2>
+            <p>Explore my professional journey, technical expertise, project experience, and career achievements.</p>
+          </div>
+
+          <a
+            className="resume-preview"
+            href={resumeLink}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`View ${personal.name} professional resume`}
+          >
+            <div className="resume-preview-top">
+              <span>Professional resume</span>
+              <b>PDF ↗</b>
+            </div>
+            <div className="resume-preview-person">
+              <strong>{personal.name}</strong>
+              <p>{personal.title}</p>
+            </div>
+            <div className="resume-preview-lines" aria-hidden="true">
+              <i /><i /><i /><i />
+            </div>
+          </a>
+
+          <div className="resume-actions">
+            <Button href={resumeLink} target="_blank" rel="noreferrer">View Resume</Button>
+            <Button href={resumeDownloadLink} variant="secondary" target="_blank" rel="noreferrer">Download Resume</Button>
+          </div>
+        </section>
+
+        <section className="contact" id="contact">
+          <div className="contact-heading">
+            <p className="eyebrow">Get in touch</p>
+            <h2>Let's Connect</h2>
+            <p>
+              I'm always interested in connecting with professionals, exploring new opportunities,
+              and discussing technology, development, and software testing.
+            </p>
+          </div>
+
+          <div className="contact-layout">
+            <div className="contact-details">
+              <div className="contact-detail">
+                <span>Email</span>
+                <a href={`mailto:${personal.email}`}>{personal.email}</a>
+              </div>
+              <div className="contact-detail">
+                <span>Phone / Whatsapp</span>
+                <a href={personal.phoneHref}>{personal.phone}</a>
+              </div>
+
+              <SocialLinks links={socialLinks} className="contact-socials" />
+            </div>
+
+            <form className="contact-form" onSubmit={handleContactSubmit}>
+              <div className="form-row">
+                <label>
+                  Name
+                  <input type="text" name="name" required placeholder="Your name" />
+                </label>
+                <label>
+                  Email
+                  <input type="email" name="email" required placeholder="your@email.com" />
+                </label>
+              </div>
+              <label>
+                Subject
+                <input type="text" name="subject" required placeholder="How can I help?" />
+              </label>
+              <label>
+                Message
+                <textarea name="message" required rows="5" placeholder="Write your message..." />
+              </label>
+              <Button type="submit">Send Message</Button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
+  )
+}
+
+export default Home

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600">
+  <rect width="960" height="600" fill="#1a1640"/>
+  <rect x="52" y="42" width="856" height="516" rx="24" fill="#fbfbff"/>
+  <rect x="52" y="42" width="856" height="74" rx="24" fill="#fff"/>
+  <rect x="52" y="92" width="856" height="24" fill="#fff"/>
+  <circle cx="88" cy="79" r="14" fill="#7357d9"/>
+  <rect x="114" y="67" width="150" height="18" rx="9" fill="#25213f"/>
+  <rect x="84" y="140" width="792" height="104" rx="18" fill="#7559d9"/>
+  <text x="112" y="177" fill="#ddd8ff" font-family="Arial" font-size="18">Available budget</text>
+  <text x="112" y="218" fill="#fff" font-family="Arial" font-weight="bold" font-size="38">₹ 68,240</text>
+  <rect x="640" y="165" width="208" height="54" rx="12" fill="#fff" opacity=".16"/>
+  <rect x="84" y="268" width="508" height="250" rx="18" fill="#fff" stroke="#ebeaf3"/>
+  <text x="112" y="305" fill="#25213f" font-family="Arial" font-weight="bold" font-size="20">Monthly expenses</text>
+  <g transform="translate(112 338)">
+    <rect x="0" y="92" width="38" height="68" rx="8" fill="#ded8f6"/>
+    <rect x="58" y="55" width="38" height="105" rx="8" fill="#b8aae9"/>
+    <rect x="116" y="74" width="38" height="86" rx="8" fill="#8d79df"/>
+    <rect x="174" y="25" width="38" height="135" rx="8" fill="#7559d9"/>
+    <rect x="232" y="48" width="38" height="112" rx="8" fill="#a18be6"/>
+    <rect x="290" y="12" width="38" height="148" rx="8" fill="#6044c5"/>
+  </g>
+  <rect x="616" y="268" width="260" height="250" rx="18" fill="#fff" stroke="#ebeaf3"/>
+  <text x="644" y="305" fill="#25213f" font-family="Arial" font-weight="bold" font-size="20">This month</text>
+  <circle cx="746" cy="402" r="66" fill="none" stroke="#eceaf5" stroke-width="22"/>
+  <path d="M746 336a66 66 0 0 1 56 100" fill="none" stroke="#7559d9" stroke-width="22" stroke-linecap="round"/>
+  <path d="M802 436a66 66 0 0 1-90 17" fill="none" stroke="#f39a62" stroke-width="22" stroke-linecap="round"/>
+  <text x="711" y="408" fill="#25213f" font-family="Arial" font-weight="bold" font-size="26">72%</text>
+</svg>
