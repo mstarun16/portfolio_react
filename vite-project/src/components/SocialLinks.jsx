@@ -8,6 +8,9 @@ export function SocialIcon({ name }) {
   if (name === 'WhatsApp') {
     return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.55 0 .23 5.31.23 11.83c0 2.09.55 4.13 1.59 5.92L.12 24l6.4-1.68a11.8 11.8 0 0 0 5.55 1.41h.01c6.51 0 11.84-5.31 11.84-11.83 0-3.16-1.23-6.13-3.4-8.42ZM12.08 21.7h-.01a9.79 9.79 0 0 1-5-1.37l-.36-.21-3.8 1 1.02-3.7-.23-.38a9.81 9.81 0 0 1-1.51-5.21c0-5.43 4.43-9.85 9.88-9.85a9.8 9.8 0 0 1 6.98 2.89 9.79 9.79 0 0 1 2.9 6.98c0 5.43-4.43 9.85-9.87 9.85Z" /></svg>
   }
+  if (name === 'Instagram') {
+    return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="12" cy="12" r="4.25" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor" /></svg>
+  }
   return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="12" cy="12" r="4.25" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor" /></svg>
 }
 

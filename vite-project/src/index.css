@@ -14,6 +14,22 @@ html {
   scroll-behavior: smooth;
   width: 100%;
   overflow-x: hidden;
+  scroll-padding-top: 82px;
+}
+
+[id] {
+  scroll-margin-top: 82px;
+}
+
+@media (max-width: 900px) {
+  html,
+  [id] {
+    scroll-padding-top: 72px;
+  }
+
+  [id] {
+    scroll-margin-top: 72px;
+  }
 }
 
 body {

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { DownloadOutlined, EyeOutlined, SendOutlined } from '@ant-design/icons'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import SectionHeading from '../components/SectionHeading'
@@ -16,6 +17,7 @@ const {
   resume,
   experiences,
   projects,
+  education,
   skillCategories,
 } = portfolioData
 
@@ -95,7 +97,7 @@ function ProjectThumbnail({ type }) {
 }
 
 function Home() {
-  const [openExperience, setOpenExperience] = useState('adopt')
+  const [openExperience, setOpenExperience] = useState('')
   const [selectedProject, setSelectedProject] = useState(null)
   const updateGlow = (event) => {
     const bounds = event.currentTarget.getBoundingClientRect()
@@ -129,19 +131,43 @@ function Home() {
 
               <div className="company">
                 <span>Currently at</span>
-                <img
-                  src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg"
-                  alt="IBM"
-                />
+                <div className="company-logos">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM" />
+                  <span className="company-client">Client</span>
+                  <img className="att-logo" src="https://cdn.simpleicons.org/atandt/009FDB" alt="AT&T" />
+                </div>
               </div>
 
               <div className="hero-actions">
-                <Button href="#experience">View My Experience</Button>
-                <Button href={resumeDownloadLink} variant="secondary" target="_blank" rel="noreferrer">Download Resume</Button>
+                <Button href="#experience"><EyeOutlined />View My Experience</Button>
+                <Button href={resumeDownloadLink} variant="secondary" target="_blank" rel="noreferrer"><DownloadOutlined />Download Resume</Button>
               </div>
 
               <SocialLinks links={socialLinks} />
             </div>
+            <div className="hero-profile">
+              <img src="/tarun-profile.jpeg" alt="M S Tarun" />
+            </div>
+          </div>
+        </section>
+
+        <section className="about" id="about">
+          <div className="about-heading">
+            <p className="eyebrow">About me</p>
+            <h2>Technology enthusiast & quality-driven builder.</h2>
+          </div>
+          <div className="about-copy">
+            {about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
+
+          <div className="highlight-grid">
+            {about.highlights.map((highlight) => (
+              <article className="highlight-card" key={highlight.title}>
+                <div className="highlight-icon"><HighlightIcon type={highlight.type} /></div>
+                <h3>{highlight.title}</h3>
+                <p>{highlight.description}</p>
+              </article>
+            ))}
           </div>
         </section>
 
@@ -162,8 +188,14 @@ function Home() {
                   </div>
                   <div className="experience-card">
                     <div className="experience-card-top">
-                      <div className="experience-logo">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM" />
+                      <div className="experience-brand-logos">
+                        <div className="experience-logo">
+                          <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM" />
+                        </div>
+                        <div className="experience-att">
+                          <img src="https://cdn.simpleicons.org/atandt/009FDB" alt="AT&T" />
+                          <span>AT&amp;T</span>
+                        </div>
                       </div>
                       <div className="experience-title">
                         <p className="experience-date">{experience.date}</p>
@@ -189,11 +221,7 @@ function Home() {
                       <b aria-hidden="true">{isOpen ? '−' : '+'}</b>
                     </button>
 
-                    <div
-                      className="responsibilities"
-                      id={`${experience.id}-responsibilities`}
-                      hidden={!isOpen}
-                    >
+                    <div className="responsibilities" id={`${experience.id}-responsibilities`} hidden={!isOpen}>
                       <ul>
                         {experience.responsibilities.map((responsibility) => (
                           <li key={responsibility}>{responsibility}</li>
@@ -244,26 +272,6 @@ function Home() {
           </div>
         )}
 
-        <section className="about" id="about">
-          <div className="about-heading">
-            <p className="eyebrow">About me</p>
-            <h2>Technology enthusiast & quality-driven builder.</h2>
-          </div>
-          <div className="about-copy">
-            {about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          </div>
-
-          <div className="highlight-grid">
-            {about.highlights.map((highlight) => (
-              <article className="highlight-card" key={highlight.title}>
-                <div className="highlight-icon"><HighlightIcon type={highlight.type} /></div>
-                <h3>{highlight.title}</h3>
-                <p>{highlight.description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
         <section className="technical-skills" id="skills">
           <div className="skills-heading">
             <p className="eyebrow">Technical expertise</p>
@@ -274,6 +282,22 @@ function Home() {
           <div className="skill-category-grid">
             {skillCategories.map((category) => (
               <SkillCategoryCard category={category} key={category.title} />
+            ))}
+          </div>
+        </section>
+
+        <section className="education-section" id="education">
+          <div className="education-heading">
+            <p className="eyebrow">Academic background</p>
+            <h2>Education</h2>
+          </div>
+          <div className="education-grid">
+            {education.map((item) => (
+              <article className="education-item" key={`${item.degree}-${item.period}`}>
+                <h3>{item.degree}</h3>
+                <p>{item.institution}</p>
+                <span>{item.result} · {item.period}</span>
+              </article>
             ))}
           </div>
         </section>
@@ -306,8 +330,8 @@ function Home() {
           </a>
 
           <div className="resume-actions">
-            <Button href={resumeLink} target="_blank" rel="noreferrer">View Resume</Button>
-            <Button href={resumeDownloadLink} variant="secondary" target="_blank" rel="noreferrer">Download Resume</Button>
+            <Button href={resumeLink} target="_blank" rel="noreferrer"><EyeOutlined />View Resume</Button>
+            <Button href={resumeDownloadLink} variant="secondary" target="_blank" rel="noreferrer"><DownloadOutlined />Download Resume</Button>
           </div>
         </section>
 
@@ -354,7 +378,7 @@ function Home() {
                 Message
                 <textarea name="message" required rows="5" placeholder="Write your message..." />
               </label>
-              <Button type="submit">Send Message</Button>
+              <Button type="submit"><SendOutlined />Send Message</Button>
             </form>
           </div>
         </section>

@@ -13,6 +13,7 @@
     { "label": "Experience", "href": "#experience" },
     { "label": "Projects", "href": "#projects" },
     { "label": "Skills", "href": "#skills" },
+    { "label": "Education", "href": "#education" },
     { "label": "Resume", "href": "#resume" },
     { "label": "Contact", "href": "#contact" }
   ],
@@ -95,6 +96,26 @@
       "technologies": ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
       "thumbnail": "expense",
       "repository": null
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Computer Applications (BCA)",
+      "institution": "Sindhi College, Bangalore",
+      "result": "CGPA: 8.15",
+      "period": "2022–2025"
+    },
+    {
+      "degree": "Pre-University Course",
+      "institution": "Amara Jyothi PU College, Mulbagal",
+      "result": "71%",
+      "period": "2020–2022"
+    },
+    {
+      "degree": "Secondary School Education",
+      "institution": "Delhi Public School, Mulbagal",
+      "result": "80%",
+      "period": "2020"
     }
   ],
   "skillCategories": [
