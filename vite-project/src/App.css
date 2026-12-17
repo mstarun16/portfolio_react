@@ -1,11 +1,14 @@
 .portfolio {
-  --page-background: #7af0c9;
+  --page-background: #eef6ff;
   --header-background: #171f3d;
   --footer-background: #171e3d;
   --section-border: #886808;
-  --surface-background: #b8d5f8;
+  --surface-background: #eef6ff;
   min-height: 100vh;
-  background: var(--page-background);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(133, 222, 255, 0.922), transparent 32%),
+    radial-gradient(circle at 88% 42%, rgba(132, 226, 255, 0.46), transparent 34%),
+    linear-gradient(135deg, #a2d1f1a0 0%, #afd2f6cc 48%, #f9fbfe 100%);
   color: #172422;
   overflow: visible;
   padding-top: 82px;
@@ -183,8 +186,8 @@ nav a:hover, footer a:hover { color: #93c5fd; }
 @keyframes orbit { to { transform: rotate(360deg); } }
 
 .eyebrow, .section-heading p, .project-type { color: #26333a; font-size: 16px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-.experience, .work, .about, .resume { padding: 110px 0; background: var(--surface-background); border-top: 1px solid var(--section-border); }
-.technical-skills { background: var(--surface-background); border-top: 1px solid var(--section-border); }
+.experience, .work, .about, .resume { padding: 110px 0; background: transparent; border-top: 1px solid var(--section-border); }
+.technical-skills { background: transparent; border-top: 1px solid var(--section-border); }
 .experience h2, .section-heading h2, .about h2, .resume h2, .contact h2 { margin: 18px 0 45px; font-family: Georgia, serif; font-size: clamp(44px, 6vw, 72px); font-weight: 400; letter-spacing: -.04em; line-height: .95; }
 .experience-card { display: grid; grid-template-columns: 170px 1fr; gap: 40px; align-items: center; padding: 38px; border: 1px solid #dde2ec; background: #fff; }
 .experience-logo { background: #fff; padding: 22px; }
@@ -276,7 +279,7 @@ nav a:hover, footer a:hover { color: #93c5fd; }
 .highlight-card p { margin: 0; color: #596176; line-height: 1.55; }
 
 .technical-skills { padding: 110px 0; border-top: 1px solid #dde2ec; }
-.education-section { padding: 110px 0; background: var(--surface-background); border-top: 1px solid var(--section-border); }
+.education-section { padding: 110px 0; background: transparent; border-top: 1px solid var(--section-border); }
 .education-heading h2 { margin: 16px 0 46px; font-family: Georgia, serif; font-size: clamp(44px, 6vw, 72px); font-weight: 400; letter-spacing: -.04em; line-height: .95; }
 .education-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .education-item { padding: 28px; border: 1px solid #dbe1ec; background: #fff; box-shadow: 0 12px 35px rgba(48,63,96,.06); }
@@ -323,7 +326,7 @@ nav a:hover, footer a:hover { color: #93c5fd; }
 .resume-preview-lines i:nth-child(4) { width: 64%; }
 .resume-actions { display: flex; justify-content: center; gap: 14px; }
 
-.contact { width: 100%; margin-left: 0; padding: 110px 32px; background: var(--surface-background); border-top: 1px solid var(--section-border); }
+.contact { width: 100%; margin-left: 0; padding: 110px 32px; background: transparent; border-top: 1px solid var(--section-border); }
 .contact-heading { max-width: none; width: 100%; margin-bottom: 48px; }
 .contact-layout { width: 100%; }
 .contact h2 { margin: 16px 0 18px; }
@@ -370,7 +373,7 @@ footer {
 .footer-email { font-size: 18px; }
 .footer-credit, .footer-copyright { margin: 4px 0; color: #9da7b8; }
 
-.contact { width: 100%; margin-left: 0; background: #fff; }
+.contact { width: 100%; margin-left: 0; background: transparent; }
 
 @media (max-width: 900px) {
   .portfolio { padding-top: 72px; }
