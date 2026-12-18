@@ -221,8 +221,7 @@ function Home() {
 
     const link = document.createElement('a')
     link.href = resumeDownloadLink
-    link.target = '_blank'
-    link.rel = 'noopener noreferrer'
+    link.download = 'M-S-Tarun-Resume.pdf'
     document.body.appendChild(link)
     link.click()
     link.remove()
@@ -231,10 +230,10 @@ function Home() {
       downloadInProgress.current = false
       setNotification({
         type: 'success',
-        title: 'Resume Download Started',
-        message: 'Google Drive download has opened. Complete the download in the Drive page.',
+        title: 'Resume Downloaded Successfully!',
+        message: 'Your resume has been downloaded successfully.',
       })
-    }, 800)
+    }, 500)
   }
 
   return (
