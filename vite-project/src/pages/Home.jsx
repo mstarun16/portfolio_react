@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { DownloadOutlined, EyeOutlined, SendOutlined } from '@ant-design/icons'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
@@ -7,6 +7,7 @@ import Button from '../components/Button'
 import SocialLinks from '../components/SocialLinks'
 import SkillCategoryCard from '../components/SkillCategoryCard'
 import ProjectCard from '../components/ProjectCard'
+import NotificationPopup from '../components/NotificationPopup'
 import portfolioData from '../data/portfolioData.json'
 
 const {
@@ -36,7 +37,8 @@ function HighlightIcon({ type }) {
   if (type === 'testing') {
     return (
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M9 3h6M10 3v5l-5 8.5A3.5 3.5 0 0 0 8 22h8a3.5 3.5 0 0 0 3-5.5L14 8V3M7 16h10M9.5 12.5h5" />
+        <rect x="3" y="3" width="18" height="18" rx="3" />
+        <path d="m7.5 12 2.2 2.2 6.8-6.8M12.5 18.5h5" />
       </svg>
     )
   }
@@ -99,6 +101,77 @@ function ProjectThumbnail({ type }) {
 function Home() {
   const [openExperience, setOpenExperience] = useState('')
   const [selectedProject, setSelectedProject] = useState(null)
+  const [notification, setNotification] = useState(null)
+  const downloadInProgress = useRef(false)
+  const pendingMail = useRef(null)
+  const mailLaunched = useRef(false)
+  const pageLostFocus = useRef(false)
+
+  const showMailConfirmation = useCallback(() => {
+    setNotification({
+      type: 'mail',
+      title: 'Did you send the email?',
+      message: 'Confirm only if you sent the email from your mail application.',
+      actions: [
+        {
+          label: 'Yes, I Sent',
+          onClick: () => {
+            sessionStorage.removeItem('portfolio-mail-launched')
+            mailLaunched.current = false
+            pageLostFocus.current = false
+            setNotification({
+              type: 'success',
+              title: 'Message Sent Successfully!',
+              message: 'Thank you for reaching out. Your message has been sent successfully.',
+            })
+          },
+        },
+        {
+          label: 'Not yet',
+          variant: 'secondary',
+          onClick: () => setNotification(null),
+        },
+      ],
+    })
+  }, [])
+
+  useEffect(() => {
+    const awaitingConfirmation = sessionStorage.getItem('portfolio-mail-launched') === 'true'
+
+    if (awaitingConfirmation) {
+      mailLaunched.current = true
+      showMailConfirmation()
+    }
+
+    const handleBlur = () => {
+      if (mailLaunched.current) pageLostFocus.current = true
+    }
+
+    const handleFocus = () => {
+      if (mailLaunched.current && pageLostFocus.current) {
+        pageLostFocus.current = false
+        showMailConfirmation()
+      }
+    }
+
+    const handleVisibility = () => {
+      if (document.hidden && mailLaunched.current) pageLostFocus.current = true
+      if (!document.hidden && mailLaunched.current && pageLostFocus.current) {
+        pageLostFocus.current = false
+        showMailConfirmation()
+      }
+    }
+
+    window.addEventListener('blur', handleBlur)
+    window.addEventListener('focus', handleFocus)
+    document.addEventListener('visibilitychange', handleVisibility)
+
+    return () => {
+      window.removeEventListener('blur', handleBlur)
+      window.removeEventListener('focus', handleFocus)
+      document.removeEventListener('visibilitychange', handleVisibility)
+    }
+  }, [showMailConfirmation])
   const updateGlow = (event) => {
     const bounds = event.currentTarget.getBoundingClientRect()
     event.currentTarget.style.setProperty('--glow-x', `${event.clientX - bounds.left}px`)
@@ -113,7 +186,55 @@ function Home() {
     const subject = formData.get('subject')
     const message = formData.get('message')
     const body = `Name: ${name}\nEmail: ${email}\n\n${message}`
-    window.location.href = `mailto:${personal.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    pendingMail.current = {
+      subject,
+      body,
+    }
+    setNotification({
+      type: 'mail',
+      title: 'Navigating to Mail...',
+      message: 'Your email details are ready. Continue to your default email app.',
+      action: {
+        label: 'OK',
+        onClick: () => {
+          if (!pendingMail.current) return
+          mailLaunched.current = true
+          pageLostFocus.current = false
+          sessionStorage.setItem('portfolio-mail-launched', 'true')
+          window.location.href = `mailto:${personal.email}?subject=${encodeURIComponent(pendingMail.current.subject)}&body=${encodeURIComponent(pendingMail.current.body)}`
+          setNotification(null)
+        },
+      },
+    })
+  }
+
+  const handleResumeDownload = (event) => {
+    event?.preventDefault()
+    if (downloadInProgress.current) return
+
+    downloadInProgress.current = true
+    setNotification({
+      type: 'loading',
+      title: 'Started Downloading...',
+      message: 'Preparing your resume PDF.',
+    })
+
+    const link = document.createElement('a')
+    link.href = resumeDownloadLink
+    link.target = '_blank'
+    link.rel = 'noopener noreferrer'
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+
+    window.setTimeout(() => {
+      downloadInProgress.current = false
+      setNotification({
+        type: 'success',
+        title: 'Resume Download Started',
+        message: 'Google Drive download has opened. Complete the download in the Drive page.',
+      })
+    }, 800)
   }
 
   return (
@@ -124,7 +245,6 @@ function Home() {
         <section className="hero" id="home" onMouseMove={updateGlow}>
           <div className="hero-grid">
             <div className="hero-copy">
-              <p className="availability"><span /> Available for opportunities</p>
               <h1>Hi, I'm <strong>{personal.name}</strong></h1>
               <p className="hero-headline">{hero.headline}</p>
               <p className="intro">{hero.introduction}</p>
@@ -140,7 +260,7 @@ function Home() {
 
               <div className="hero-actions">
                 <Button href="#experience"><EyeOutlined />View My Experience</Button>
-                <Button href={resumeDownloadLink} variant="secondary" rel="noreferrer"><DownloadOutlined />Download Resume</Button>
+                <Button variant="secondary" onClick={handleResumeDownload}><DownloadOutlined />Download Resume</Button>
               </div>
 
               <SocialLinks links={socialLinks} />
@@ -331,7 +451,7 @@ function Home() {
 
           <div className="resume-actions">
             <Button href={resumeLink} target="_blank" rel="noreferrer"><EyeOutlined />View Resume</Button>
-            <Button href={resumeDownloadLink} variant="secondary" rel="noreferrer"><DownloadOutlined />Download Resume</Button>
+            <Button variant="secondary" onClick={handleResumeDownload}><DownloadOutlined />Download Resume</Button>
           </div>
         </section>
 
@@ -385,6 +505,7 @@ function Home() {
       </main>
 
       <Footer />
+      <NotificationPopup notification={notification} onClose={() => setNotification(null)} />
     </div>
   )
 }
