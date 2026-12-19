@@ -346,7 +346,16 @@ nav a:hover, footer a:hover { color: #93c5fd; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .contact-form label { display: grid; gap: 8px; color: #596176; font-size: 14px; font-weight: 700; text-align: left; }
 .contact-form input, .contact-form textarea { width: 100%; border: 1px solid #d8deea; border-radius: 0; background: #f8f9fc; color: #151923; font: inherit; outline: none; padding: 13px 14px; resize: vertical; }
+.contact-form select { width: 100%; min-height: 46px; border: 1px solid #d8deea; border-radius: 0; background: #f8f9fc; color: #151923; font: inherit; outline: none; padding: 11px 14px; }
+.phone-input { display: grid; grid-template-columns: 86px 1fr; }
+.phone-input select { height: 46px; border-right: 0; }
+.phone-input input { height: 46px; }
+.preferred-contact { min-width: 0; margin: 0; padding: 0; border: 0; }
+.preferred-contact legend { margin-bottom: 8px; color: #596176; font-size: 14px; font-weight: 700; }
+.preferred-contact label { display: inline-flex; align-items: center; gap: 6px; margin-right: 14px; color: #596176; font-size: 14px; font-weight: 500; }
+.preferred-contact input { width: auto; margin: 0; accent-color: #668fff; }
 .contact-form input:focus, .contact-form textarea:focus { border-color: #668fff; box-shadow: 0 0 0 3px rgba(102,143,255,.12); }
+.contact-form select:focus { border-color: #668fff; box-shadow: 0 0 0 3px rgba(102,143,255,.12); }
 .contact-form .button { justify-self: start; border: 0; cursor: pointer; }
 
 .notification-backdrop {
@@ -527,6 +536,8 @@ footer {
   .contact-layout { grid-template-columns: 1fr; gap: 36px; }
   .contact { padding: 72px 18px; }
   .form-row { grid-template-columns: 1fr; }
+  .contact-number-row { grid-template-columns: 1fr; }
+  .preferred-contact label { margin-bottom: 8px; }
   .contact-form { padding: 22px 18px; }
   .contact-detail a { font-size: 18px; }
   .project-actions { flex-wrap: wrap; }

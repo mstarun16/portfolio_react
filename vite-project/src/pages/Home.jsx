@@ -24,6 +24,7 @@ const {
 
 const resumeLink = resume.viewLink
 const resumeDownloadLink = resume.downloadLink
+const googleResumeDownloadLink = 'https://drive.google.com/uc?export=download&id=17nFKrwTQUF4XN5la3KZmRP2fYprya5cB'
 
 function HighlightIcon({ type }) {
   if (type === 'frontend') {
@@ -102,6 +103,7 @@ function Home() {
   const [openExperience, setOpenExperience] = useState('')
   const [selectedProject, setSelectedProject] = useState(null)
   const [notification, setNotification] = useState(null)
+  const [enquiryType, setEnquiryType] = useState('')
   const downloadInProgress = useRef(false)
   const pendingMail = useRef(null)
   const mailLaunched = useRef(false)
@@ -185,7 +187,21 @@ function Home() {
     const email = formData.get('email')
     const subject = formData.get('subject')
     const message = formData.get('message')
-    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`
+    const countryCode = formData.get('countryCode')
+    const contactNumber = formData.get('contactNumber')
+    const preferredMethods = formData.getAll('preferredContact')
+    const selectedEnquiry = formData.get('enquiryType')
+    const otherEnquiry = formData.get('otherEnquiry')
+    const enquiry = selectedEnquiry === 'Other' ? otherEnquiry : selectedEnquiry
+    const body = [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Contact Number: ${contactNumber ? `${countryCode} ${contactNumber}` : 'Not provided'}`,
+      `Preferred Contact Method: ${preferredMethods.length ? preferredMethods.join(', ') : 'Not specified'}`,
+      `Enquiry Type: ${enquiry}`,
+      '',
+      message,
+    ].join('\n')
     pendingMail.current = {
       subject,
       body,
@@ -208,32 +224,58 @@ function Home() {
     })
   }
 
-  const handleResumeDownload = (event) => {
+  const handleResumeDownload = async (event) => {
     event?.preventDefault()
     if (downloadInProgress.current) return
 
     downloadInProgress.current = true
     setNotification({
       type: 'loading',
-      title: 'Started Downloading...',
+      title: 'Downloading Resume...',
       message: 'Preparing your resume PDF.',
     })
 
-    const link = document.createElement('a')
-    link.href = resumeDownloadLink
-    link.download = 'M-S-Tarun-Resume.pdf'
-    document.body.appendChild(link)
-    link.click()
-    link.remove()
+    try {
+      let response
+      try {
+        response = await fetch(googleResumeDownloadLink)
+      } catch {
+        response = null
+      }
 
-    window.setTimeout(() => {
+      const googleContentType = response?.headers.get('content-type') || ''
+      if (!response?.ok || googleContentType.includes('text/html')) {
+        response = await fetch(resumeDownloadLink)
+      }
+      if (!response.ok) throw new Error('Resume PDF request failed')
+
+      const blob = await response.blob()
+      if (!blob.size) throw new Error('Resume PDF is empty')
+
+      const pdfBlob = new Blob([blob], { type: 'application/pdf' })
+      const objectUrl = URL.createObjectURL(pdfBlob)
+      const link = document.createElement('a')
+      link.href = objectUrl
+      link.download = 'M-S-Tarun-Resume.pdf'
+      document.body.appendChild(link)
+      link.click()
+      link.remove()
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1500)
+
       downloadInProgress.current = false
       setNotification({
         type: 'success',
         title: 'Resume Downloaded Successfully!',
         message: 'Your resume has been downloaded successfully.',
       })
-    }, 500)
+    } catch {
+      downloadInProgress.current = false
+      setNotification({
+        type: 'error',
+        title: 'Resume Download Failed',
+        message: 'The resume could not be downloaded. Please try again.',
+      })
+    }
   }
 
   return (
@@ -265,7 +307,7 @@ function Home() {
               <SocialLinks links={socialLinks} />
             </div>
             <div className="hero-profile">
-              <img src="/tarun-profile.jpeg" alt="M S Tarun" />
+              <img src="/tarun-profile-new.png" alt="M S Tarun" />
             </div>
           </div>
         </section>
@@ -489,6 +531,49 @@ function Home() {
                   <input type="email" name="email" required placeholder="your@email.com" />
                 </label>
               </div>
+              <div className="form-row contact-number-row">
+                <label>
+                  Contact Number (Optional)
+                  <div className="phone-input">
+                    <select name="countryCode" aria-label="Country code">
+                      <option value="+91">+91</option>
+                      <option value="+1">+1</option>
+                      <option value="+44">+44</option>
+                      <option value="+61">+61</option>
+                      <option value="+971">+971</option>
+                    </select>
+                    <input type="tel" name="contactNumber" inputMode="tel" placeholder="Phone number" />
+                  </div>
+                </label>
+                <fieldset className="preferred-contact">
+                  <legend>Preferred Contact Method</legend>
+                  <label><input type="checkbox" name="preferredContact" value="Email" /> Email</label>
+                  <label><input type="checkbox" name="preferredContact" value="Phone" /> Phone</label>
+                  <label><input type="checkbox" name="preferredContact" value="WhatsApp" /> WhatsApp</label>
+                </fieldset>
+              </div>
+              <label>
+                Enquiry Type
+                <select
+                  name="enquiryType"
+                  required
+                  value={enquiryType}
+                  onChange={(event) => setEnquiryType(event.target.value)}
+                >
+                  <option value="" disabled>Select Enquiry Type</option>
+                  <option value="Job Opportunity">Job Opportunity</option>
+                  <option value="Freelance Project">Freelance Project</option>
+                  <option value="Website Development">Website Development</option>
+                  <option value="Collaboration">Collaboration</option>
+                  <option value="Other">Other</option>
+                </select>
+              </label>
+              {enquiryType === 'Other' && (
+                <label>
+                  Other Enquiry
+                  <input type="text" name="otherEnquiry" required placeholder="Please specify your enquiry type" />
+                </label>
+              )}
               <label>
                 Subject
                 <input type="text" name="subject" required placeholder="How can I help?" />
