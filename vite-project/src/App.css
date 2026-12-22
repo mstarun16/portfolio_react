@@ -2,7 +2,7 @@
   --page-background: #eef6ff;
   --header-background: #171f3d;
   --footer-background: #171e3d;
-  --section-border: #886808;
+  --section-border: #084288;
   --surface-background: #eef6ff;
   min-height: 100vh;
   background:
@@ -27,21 +27,21 @@ main {
 }
 
 .portfolio main > section:not(.contact) {
-  padding-left: 52px;
-  padding-right: 32px;
+  padding-left: max(24px, calc((100vw - 1180px) / 2));
+  padding-right: max(24px, calc((100vw - 1180px) / 2));
 }
 
 .portfolio main > section:not(.contact):not(.hero) > * {
   width: 100%;
-  max-width: none;
-  margin-left: 0;
-  margin-right: 0;
+  max-width: 1180px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .hero-grid {
-  width: 100%;
-  margin-left: 0;
-  margin-right: 0;
+  width: min(1180px, 100%);
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .topbar {
@@ -78,7 +78,7 @@ nav a:hover, footer a:hover { color: #93c5fd; }
   --glow-x: 50%;
   --glow-y: 50%;
   position: relative;
-  min-height: 760px;
+  min-height: 680px;
   display: flex;
   align-items: center;
   background:
@@ -107,7 +107,7 @@ nav a:hover, footer a:hover { color: #93c5fd; }
   grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr);
   gap: 70px;
   align-items: center;
-  padding: 78px 0;
+  padding: 58px 0;
 }
 
 .hero-profile {
@@ -145,15 +145,15 @@ nav a:hover, footer a:hover { color: #93c5fd; }
 .hero h1 {
   margin: 18px 0 12px;
   font-family: Georgia, serif;
-  font-size: clamp(58px, 7vw, 94px);
+  font-size: clamp(52px, 5vw, 68px);
   font-weight: 400;
   letter-spacing: -.045em;
   line-height: .92;
 }
 
 .hero h1 strong { display: block; color: #79aaff; font-weight: 400; }
-.hero-headline { max-width: 760px; margin: 25px 0 18px; color: #151923; font-size: clamp(20px, 2.2vw, 29px); line-height: 1.25; }
-.intro { max-width: 760px; color: #596176; font-size: 17px; line-height: 1.65; }
+.hero-headline { max-width: 760px; margin: 22px 0 16px; color: #151923; font-size: clamp(19px, 1.8vw, 24px); line-height: 1.3; }
+.intro { max-width: 760px; color: #596176; font-size: 16px; line-height: 1.6; }
 
 .company { display: flex; align-items: center; gap: 14px; margin-top: 28px; color: #596176; font-size: 14px; text-transform: uppercase; letter-spacing: .12em; }
 .company img { width: 72px; height: 27px; object-fit: contain; }
@@ -188,7 +188,18 @@ nav a:hover, footer a:hover { color: #93c5fd; }
 .eyebrow, .section-heading p, .project-type { color: #26333a; font-size: 16px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .experience, .work, .about, .resume { padding: 110px 0; background: transparent; border-top: 1px solid var(--section-border); }
 .technical-skills { background: transparent; border-top: 1px solid var(--section-border); }
-.experience h2, .section-heading h2, .about h2, .resume h2, .contact h2 { margin: 18px 0 45px; font-family: Georgia, serif; font-size: clamp(44px, 6vw, 72px); font-weight: 400; letter-spacing: -.04em; line-height: .95; }
+.hero,
+.experience,
+.work,
+.about,
+.technical-skills,
+.education-section,
+.resume,
+.contact {
+  min-height: calc(100svh - 82px);
+  box-sizing: border-box;
+}
+.experience h2, .section-heading h2, .about h2, .resume h2, .contact h2 { margin: 18px 0 36px; font-family: Georgia, serif; font-size: clamp(40px, 4.5vw, 52px); font-weight: 400; letter-spacing: -.035em; line-height: 1; }
 .experience-card { display: grid; grid-template-columns: 170px 1fr; gap: 40px; align-items: center; padding: 38px; border: 1px solid #dde2ec; background: #fff; }
 .experience-logo { background: #fff; padding: 22px; }
 .experience-logo img { width: 100%; }
@@ -280,14 +291,14 @@ nav a:hover, footer a:hover { color: #93c5fd; }
 
 .technical-skills { padding: 110px 0; border-top: 1px solid #dde2ec; }
 .education-section { padding: 110px 0; background: transparent; border-top: 1px solid var(--section-border); }
-.education-heading h2 { margin: 16px 0 46px; font-family: Georgia, serif; font-size: clamp(44px, 6vw, 72px); font-weight: 400; letter-spacing: -.04em; line-height: .95; }
+.education-heading h2 { margin: 16px 0 38px; font-family: Georgia, serif; font-size: clamp(40px, 4.5vw, 52px); font-weight: 400; letter-spacing: -.035em; line-height: 1; }
 .education-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .education-item { padding: 28px; border: 1px solid #dbe1ec; background: #fff; box-shadow: 0 12px 35px rgba(48,63,96,.06); }
 .education-item h3 { margin: 0 0 12px; font-family: Georgia, serif; font-size: 22px; font-weight: 400; line-height: 1.25; }
 .education-item p { margin: 0 0 18px; color: #596176; line-height: 1.45; }
 .education-item span { color: #668fff; font-size: 13px; font-weight: 700; }
 .skills-heading { max-width: 760px; margin-bottom: 46px; }
-.skills-heading h2 { margin: 16px 0 18px; font-family: Georgia, serif; font-size: clamp(44px, 6vw, 72px); font-weight: 400; letter-spacing: -.04em; line-height: .95; }
+.skills-heading h2 { margin: 16px 0 18px; font-family: Georgia, serif; font-size: clamp(40px, 4.5vw, 52px); font-weight: 400; letter-spacing: -.035em; line-height: 1; }
 .skills-heading > p:last-child { color: #596176; line-height: 1.65; }
 .skill-category-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
 .skill-category { --category-accent: #668fff; position: relative; overflow: hidden; padding: 28px; border: 1px solid #dbe1ec; background: #fff; box-shadow: 0 12px 35px rgba(48,63,96,.06); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
@@ -326,9 +337,9 @@ nav a:hover, footer a:hover { color: #93c5fd; }
 .resume-preview-lines i:nth-child(4) { width: 64%; }
 .resume-actions { display: flex; justify-content: center; gap: 14px; }
 
-.contact { width: 100%; margin-left: 0; padding: 110px 32px; background: transparent; border-top: 1px solid var(--section-border); }
-.contact-heading { max-width: none; width: 100%; margin-bottom: 48px; }
-.contact-layout { width: 100%; }
+.contact { width: 100%; margin-left: 0; padding: 110px max(24px, calc((100vw - 1180px) / 2)); background: transparent; border-top: 1px solid var(--section-border); }
+.contact-heading { max-width: 1180px; width: 100%; margin: 0 auto 48px; }
+.contact-layout { max-width: 1180px; width: 100%; margin-inline: auto; }
 .contact h2 { margin: 16px 0 18px; }
 .contact-heading > p:last-child { color: #596176; line-height: 1.65; }
 .contact-layout { display: grid; grid-template-columns: .75fr 1.25fr; gap: 70px; align-items: start; }
@@ -487,8 +498,20 @@ footer {
 
 @media (max-width: 900px) {
   .portfolio { padding-top: 72px; }
+  .hero,
+  .experience,
+  .work,
+  .about,
+  .technical-skills,
+  .education-section,
+  .resume,
+  .contact {
+    min-height: auto;
+  }
   main { width: 100%; }
   .portfolio main > section:not(.contact) { padding-left: 18px; padding-right: 18px; }
+  .portfolio main > section:not(.contact):not(.hero) > * { max-width: none; }
+  .hero-grid { width: 100%; }
   .topbar { height: 72px; min-height: 72px; align-items: center; flex-direction: row; gap: 12px; padding: 0 24px; }
   .brand { font-size: 20px; }
   .menu-toggle { width: 42px; height: 42px; display: grid; align-content: center; justify-items: center; gap: 5px; border: 1px solid rgba(255,255,255,.22); background: transparent; cursor: pointer; }
@@ -498,18 +521,18 @@ footer {
   .topbar nav a { padding: 15px 24px; border-top: 1px solid rgba(255,255,255,.08); font-size: 14px; }
   footer { width: 100%; height: auto; min-height: 285px; padding: 48px 18px 32px; }
   .hero { min-height: auto; }
-  .hero-grid { grid-template-columns: 1fr; gap: 34px; padding: 54px 0 64px; }
-  .hero h1 { font-size: clamp(48px, 15vw, 68px); line-height: .94; }
-  .hero-headline { font-size: 21px; }
-  .intro { font-size: 16px; line-height: 1.55; }
-  .hero-profile { width: min(88%, 360px); justify-self: center; margin-left: 0; border-width: 7px; border-radius: 20px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 28px; padding: 44px 0 52px; }
+  .hero h1 { font-size: clamp(42px, 12vw, 54px); line-height: .96; }
+  .hero-headline { font-size: 19px; }
+  .intro { font-size: 15px; line-height: 1.55; }
+  .hero-profile { width: min(76%, 320px); justify-self: center; margin-left: 0; border-width: 7px; border-radius: 20px; }
   .company { flex-wrap: wrap; row-gap: 8px; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .hero-actions .button { width: 100%; }
   .social-links { justify-content: flex-start; flex-wrap: wrap; }
   .experience h2, .section-heading h2, .about h2, .resume h2, .contact h2,
-  .education-heading h2, .skills-heading h2 { font-size: clamp(38px, 12vw, 56px); }
-  .experience, .work, .about, .resume, .technical-skills, .education-section { padding-top: 76px; padding-bottom: 76px; }
+  .education-heading h2, .skills-heading h2 { font-size: clamp(34px, 9vw, 42px); }
+  .experience, .work, .about, .resume, .technical-skills, .education-section { padding-top: 56px; padding-bottom: 56px; }
   .profile-shell { width: 300px; }
   .project-grid { grid-template-columns: minmax(0, 420px); justify-content: center; max-width: none; }
   .section-heading, .about { grid-template-columns: 1fr; }
@@ -535,6 +558,7 @@ footer {
   .skill-items { grid-template-columns: 1fr; }
   .contact-layout { grid-template-columns: 1fr; gap: 36px; }
   .contact { padding: 72px 18px; }
+  .contact-heading, .contact-layout { max-width: none; }
   .form-row { grid-template-columns: 1fr; }
   .contact-number-row { grid-template-columns: 1fr; }
   .preferred-contact label { margin-bottom: 8px; }
@@ -548,16 +572,19 @@ footer {
   .topbar { padding-inline: 18px; }
   .portfolio main > section:not(.contact) { padding-left: 16px; padding-right: 16px; }
   .hero-grid { grid-template-columns: minmax(0, 1fr) 112px; column-gap: 12px; align-items: start; }
+  .hero-copy h1 { font-size: 32px; }
+  .hero-headline { margin-top: 18px; }
   .hero-copy { grid-column: 1 / -1; display: contents; }
   .availability { grid-column: 1 / -1; }
-  .hero-copy h1 { grid-column: 1; grid-row: 2; align-self: center; margin: 8px 0 0; font-size: 38px; }
+  .hero-copy h1 { grid-column: 1; grid-row: 2; align-self: center; margin: 8px 0 0; font-size: 32px; }
   .hero-profile { grid-column: 2; grid-row: 2; width: 112px; height: 140px; aspect-ratio: auto; justify-self: end; align-self: center; border-width: 4px; border-radius: 14px; }
   .hero-headline,
   .intro,
   .company,
   .hero-actions,
   .social-links { grid-column: 1 / -1; }
-  .hero-headline { font-size: 19px; }
+  .hero-headline { font-size: 17px; margin-top: 18px; }
+  .intro { font-size: 14px; }
   .company { align-items: flex-start; }
   .experience-card-top { grid-template-columns: 1fr; }
   .experience-card-top .experience-logo { max-width: 110px; }
